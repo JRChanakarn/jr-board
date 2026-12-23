@@ -1,0 +1,10 @@
+# backups, logs, screenshots, runtime data
+*.bak-*
+*.log
+preview-*.png
+board.html
+agents-status.json
+proto/
+__pycache__/
+*.db
+.DS_Store

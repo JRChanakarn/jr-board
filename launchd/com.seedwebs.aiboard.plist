@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>KeepAlive</key>
+	<true/>
+	<key>Label</key>
+	<string>com.seedwebs.aiboard</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/bin/python3</string>
+		<string>-I</string>
+		<string>/Users/junior/OpenBot/Shared/SeedWebs AI Board/server.py</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>/Users/junior/OpenBot/Shared/SeedWebs AI Board/server.log</string>
+	<key>StandardOutPath</key>
+	<string>/Users/junior/OpenBot/Shared/SeedWebs AI Board/server.log</string>
+	<key>WorkingDirectory</key>
+	<string>/Users/junior/OpenBot/Shared/SeedWebs AI Board</string>
+</dict>
+</plist>

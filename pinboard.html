@@ -1,0 +1,262 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>📌 JR Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&family=Itim&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Mali",-apple-system,"Noto Sans Thai",sans-serif;font-size:15px;color:#2b2118;
+background:#b88a57;background-image:radial-gradient(#00000014 1px,transparent 1.5px),radial-gradient(#ffffff10 1px,transparent 1.5px),linear-gradient(135deg,#c19461,#a87846);background-size:7px 7px,11px 11px,100% 100%;background-position:0 0,3px 5px,0 0;min-height:100vh}
+.frame{border:18px solid #7a4e2b;border-image:linear-gradient(135deg,#8d5c33,#5e3a1f) 1;min-height:100vh;box-shadow:inset 0 0 50px #0006}
+.wrap{max-width:1560px;margin:0 auto;padding:26px 24px 40px}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:space-between}
+.title{display:inline-block;background:#fffdf5;padding:14px 26px 10px;transform:rotate(-1.5deg);box-shadow:0 6px 14px #0004;position:relative}
+.title:before,.tape:before{content:"";position:absolute;left:50%;top:-12px;width:90px;height:24px;margin-left:-45px;background:#ffffffaa;transform:rotate(3deg);box-shadow:0 1px 3px #0002}
+h1{margin:0;font:400 34px "Itim",cursive}
+.sub{font-size:13px;opacity:.7}
+.classic{color:#fffdf5;font-size:13px;opacity:.85}
+.row{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;margin:24px 0}
+.polaroid{background:#fff;padding:8px 8px 10px;width:118px;text-align:center;box-shadow:0 6px 12px #0004;position:relative;transform:rotate(var(--r));cursor:pointer;border:0;font:inherit;color:inherit;transition:transform .2s}
+.polaroid:hover{transform:rotate(0) scale(1.05)}
+.polaroid.on{outline:4px solid #e23b3b;outline-offset:2px}
+.polaroid.dim{opacity:.45}
+.polaroid .ph{height:80px;display:grid;place-items:center;font:400 40px "Itim";color:#fff}
+.polaroid b{display:block;margin-top:6px;font-size:14px}.polaroid small{font-size:11.5px;opacity:.7}
+.pinh{position:absolute;left:50%;top:-8px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff9,var(--p,#e23b3b) 45%,#0005);box-shadow:2px 4px 4px #0005;z-index:2}
+.count{background:#fffdf5;padding:10px 16px;transform:rotate(var(--r));box-shadow:0 5px 10px #0004;position:relative;min-width:120px}
+.count b{display:block;font:400 38px/1 "Itim";color:var(--c)}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:4px 0 18px}
+.tools input{font:inherit;padding:9px 14px;border:0;background:#fffdf5;box-shadow:0 4px 8px #0003;min-width:260px;transform:rotate(-.5deg)}
+.tools .hint{color:#fffdf5;font-size:13px}
+.tools button{font:inherit;border:0;background:#fffdf5;padding:8px 14px;cursor:pointer;box-shadow:0 4px 8px #0003}
+.board{display:grid;grid-template-columns:repeat(var(--n),minmax(230px,1fr));gap:22px;align-items:start;overflow-x:auto;padding:10px 6px}
+.colh{position:relative;display:block;background:#fffdf5;text-align:center;padding:8px 6px;font:400 22px "Itim";box-shadow:0 4px 8px #0003;margin-bottom:22px}
+.colh small{font-family:"Mali";font-size:13px;opacity:.6}
+.card{position:relative;display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;border:0;background:var(--c);padding:22px 14px 12px;margin-bottom:22px;box-shadow:0 10px 12px -6px #0006,inset 0 -18px 18px -14px #0002;transform:rotate(var(--r));transition:transform .2s,box-shadow .2s}
+.card:hover{transform:rotate(0) scale(1.04);box-shadow:0 18px 22px -8px #0007;z-index:3}
+.card.done{opacity:.75}
+.card b{display:block;font-size:15.5px;line-height:1.4}
+.card .note{font-size:13px;margin-top:6px;opacity:.8;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .foot{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:12.5px;font-weight:700}
+.card .foot small{font-weight:500;opacity:.7;white-space:nowrap}
+.card .pj{font:400 13px "Itim";opacity:.65}
+.urgent{position:absolute;right:-8px;top:10px;background:#e23b3b;color:#fff;font:400 14px "Itim";padding:2px 10px;transform:rotate(8deg);box-shadow:0 2px 4px #0004}
+.empty{text-align:center;font:400 18px "Itim";color:#fff8;padding:20px 0}
+.fold{cursor:pointer;border:2px dashed #fffdf566;border-radius:6px}.fold:hover{color:#fffdf5;border-color:#fffdf5}
+#ov{display:none;position:fixed;inset:0;background:#0007;align-items:flex-start;justify-content:center;padding:50px 14px;overflow:auto;z-index:50}
+#ov.show{display:flex}
+#md{position:relative;background:#fffdf5;background-image:repeating-linear-gradient(#fffdf5 0 27px,#cfe0ef 27px 28px);max-width:620px;width:100%;padding:26px 26px 22px 56px;box-shadow:0 20px 50px #0007;transform:rotate(-.6deg)}
+#md:before{content:"";position:absolute;left:40px;top:0;bottom:0;width:2px;background:#f2a1a1}
+#md h2{font:400 26px/1.3 "Itim";margin:0 0 8px}
+.x{float:right;background:none;border:2px solid #2b2118;border-radius:50%;width:34px;height:34px;font-weight:700;cursor:pointer}
+dl{display:grid;grid-template-columns:90px 1fr;gap:4px 12px}dt{font-weight:700}dd{margin:0;white-space:pre-wrap;word-break:break-word}
+.logh{font:400 20px "Itim";margin-top:12px}.log{padding-left:18px}.log li{margin:5px 0}
+.ed{margin-top:14px;padding:12px 14px;background:#fff3a8;box-shadow:0 4px 10px #0003;transform:rotate(.4deg)}
+.ed b{font:400 19px "Itim"}
+.ed select,.ed textarea{font:inherit;width:100%;margin-top:6px;padding:8px;border:1.5px solid #2b211855;background:#fffdf5}
+.ed textarea{min-height:64px;resize:vertical}
+.ed .act{display:flex;gap:10px;align-items:center;margin-top:10px}
+.ed button{font:400 18px "Itim";border:0;background:#2b2118;color:#fffdf5;padding:8px 18px;cursor:pointer}
+.ed button:disabled{opacity:.5;cursor:wait}
+.ed .msg{font-size:13px}
+section.over{outline:3px dashed #fffdf5;outline-offset:6px;background:#ffffff14}
+.board section{min-height:200px}
+.card.drag{opacity:.35}
+.ghb{display:inline-block;font:700 11.5px "Mali";background:#24292f;color:#fff;padding:1px 7px;border-radius:9px;margin-left:6px;vertical-align:1px}
+.ghx{margin-top:14px;padding:12px 14px;background:#fff;box-shadow:0 4px 10px #0002;transform:rotate(-.3deg)}
+.ghx h3{font:400 20px "Itim";margin:0 0 6px}
+.ghx .st{display:inline-block;font-weight:700;font-size:12px;padding:1px 9px;border-radius:9px;color:#fff}
+.ghx .lb{display:inline-block;font-size:12px;background:#eee;padding:1px 8px;border-radius:9px;margin:2px 3px 0 0}
+.ghx .body{white-space:pre-wrap;font-size:13px;background:#f6f6f3;padding:8px 10px;margin:8px 0;max-height:180px;overflow:auto}
+.ghx .cm{font-size:13px;border-left:3px solid #ddd;padding:2px 8px;margin:6px 0;white-space:pre-wrap;max-height:120px;overflow:auto}
+.ghx ul{list-style:none;padding:0;margin:6px 0}.ghx li{font-size:13px;margin:3px 0}
+.ghx .pr{margin-top:8px;font-weight:700}
+.ghx .sum{font-size:13px;margin:4px 0}
+.ask{margin-top:10px;font-size:13px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ask button{font:inherit;font-size:13px;border:1.5px solid #2b211855;background:#fffdf5;padding:3px 10px;border-radius:12px;cursor:pointer}
+.ask button:hover{background:#bfe8ff}
+.ask details{width:100%}.ask summary{cursor:pointer;opacity:.6;font-size:12px}
+.ask pre{white-space:pre-wrap;font:12.5px/1.5 "Mali";background:#fffdf5;border:1px dashed #2b211833;padding:8px 10px;margin:6px 0 0;max-height:160px;overflow:auto}
+.stale{display:inline-block;margin-top:7px;font-size:12px;font-weight:700;background:#ff922b;color:#fff;padding:1px 8px;border-radius:9px;transform:rotate(-2deg)}
+.cid{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:5px;vertical-align:0;background:#888}
+.cid.pass{background:#40c057}.cid.fail{background:#fa5252;box-shadow:0 0 0 2px #fa525255}.cid.pending{background:#fab005}.cid.none{display:none}
+.ed input{font:inherit;width:100%;margin-top:6px;padding:8px;border:1.5px solid #2b211855;background:#fffdf5}
+.ed label{display:block;margin-top:8px;font-size:13px;font-weight:700}
+.need{margin-top:8px;background:#fffdf5;border:2px solid #d6335a;padding:6px 9px;font-size:13.5px;font-weight:700;line-height:1.45;transform:rotate(.6deg)}
+.need i{font-style:normal;display:block;font:400 15px "Itim";color:#d6335a}
+.need.miss{border-style:dashed;font-weight:500;opacity:.85}
+.needx{margin:10px 0 4px;background:#ffe3ea;border:2.5px solid #d6335a;padding:10px 14px;font-size:15px;font-weight:700;line-height:1.5}
+.needx i{font-style:normal;display:block;font:400 19px "Itim";color:#d6335a}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#2b2118;color:#fffdf5;padding:10px 18px;font:400 17px "Itim";box-shadow:0 6px 16px #0006;z-index:60;display:none}
+</style></head><body><div class="frame"><div class="wrap">
+<div class="top"><div class="title"><h1>📌 JR Board</h1><div class="sub" id="sub">กำลังโหลด…</div></div>
+<a class="classic" href="/classic">ดูแบบตาราง (แบบเก่า) →</a></div>
+<div class="row" id="stats"></div>
+<div class="row" id="crew"></div>
+<div class="tools"><input id="q" placeholder="🔎 ค้นหางาน ชื่อโปรเจกต์ หรือคนทำ"><span class="hint" id="fh">กดรูปทีมเพื่อดูเฉพาะงานของคนนั้น</span><button id="hd"></button><button id="clr" hidden>ล้างตัวกรอง ✕</button></div>
+<div class="board" id="board"></div><div id="toast"></div>
+</div></div>
+<script>
+const NOTE={todo:'#fff3a8',in_progress:'#bfe8ff',review:'#e5d4ff',waiting_owner:'#ffc9d6',blocked:'#ffd8a8',done:'#c9f2c7'};
+const INK={todo:'#a67c00',in_progress:'#1f78b4',review:'#7b4fc9',waiting_owner:'#d6335a',blocked:'#c2620a',done:'#2f9e44'};
+const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const short=(s,n)=>{s=String(s??'');return s.length>n?s.slice(0,n)+'…':s};
+const ini=n=>{n=String(n||'?').trim();return n.startsWith('ยังไม่')?'?':n[0].toUpperCase()};
+const hue=n=>[...String(n)].reduce((a,c)=>a+c.codePointAt(0),0)*47%360;
+const rot=k=>((hue(k)%7)-3)*0.9+'deg';
+const $=id=>document.getElementById(id);
+let hideDone=localStorage.getItem('hd')!=='0',D=null,T={},who=localStorage.getItem('pw')||'',q=sessionStorage.getItem('pq')||'';
+$('q').value=q;
+
+async function load(){
+  try{const r=await fetch('/api/board',{cache:'no-store'});D=await r.json();T={};D.tasks.forEach(t=>T[t.task_key]=t);render()}
+  catch(err){$('sub').textContent='โหลดข้อมูลไม่ได้ ลองรีเฟรชอีกครั้ง'}
+}
+function match(t){
+  if(who&&t.agent!==who)return false;
+  if(!q)return true;
+  return [t.title,t.project,t.agent,t.note,t.detail].join(' ').toLowerCase().includes(q.toLowerCase());
+}
+function render(){
+  const L=D.labels;
+  $('sub').textContent=`อัปเดต ${D.stamp} · อัปเดตเองทุก 20 วิ · กดโน้ตเพื่ออ่าน · ลากโน้ตไปวางคอลัมน์อื่นเพื่อเปลี่ยนสถานะ`;
+  $('stats').innerHTML=['waiting_owner','in_progress','review','todo','done'].map((s,i)=>`<div class="count" style="--c:${INK[s]};--r:${i%2?1.5:-1.5}deg"><span class="pinh" style="--p:${INK[s]}"></span><b>${D.tasks.filter(t=>t.status===s).length}</b>${e(L[s])}</div>`).join('');
+  $('crew').innerHTML=D.agents.map(a=>`<button class="polaroid${who===a.name?' on':who?' dim':''}" data-a="${e(a.name)}" style="--r:${rot(a.name)}" title="ดูเฉพาะงานของ ${e(a.name)}"><span class="pinh" style="--p:${a.working?'#2f9e44':'#888'}"></span><div class="ph" style="background:hsl(${hue(a.name)} 55% 60%)">${e(ini(a.name))}</div><b>${e(a.name)}</b><small>${a.working?'🟢 ':''}${e(a.label)}</small></button>`).join('');
+  document.querySelectorAll('.polaroid').forEach(p=>p.onclick=()=>{who=who===p.dataset.a?'':p.dataset.a;localStorage.setItem('pw',who);render()});
+  $('clr').hidden=!(who||q);
+  $('fh').textContent=who?`กำลังดูเฉพาะงานของ ${who}`:'กดรูปทีมเพื่อดูเฉพาะงานของคนนั้น';
+  const nd=D.tasks.filter(t=>t.status==='done').length;$('hd').textContent=hideDone?`✅ แสดงงานเสร็จ (${nd})`:'🙈 ซ่อนงานเสร็จ';
+  const b=$('board');b.style.setProperty('--n',D.cols.length);
+  b.innerHTML=D.cols.map(s=>{const it=D.tasks.filter(t=>t.status===s&&match(t)),hid=s==='done'&&hideDone;return `<section data-s="${s}"><div class="colh tape">${e(L[s])} <small>(${it.length})</small></div>${(hid?[]:it).map(t=>`<button draggable="true" class="card${s==='done'?' done':''}" style="--c:${NOTE[s]};--r:${rot(t.task_key)}" data-k="${e(t.task_key)}"><span class="pinh" style="--p:${INK[s]}"></span>${s==='waiting_owner'?'<span class="urgent">รอคุณ!</span>':''}${t.project?`<div class="pj">${e(t.project)}</div>`:''}<b>${e(t.title)}${ghNum(t.link)?`<span class="ghb"${s!=='done'?` title="${e(ciTip(t.link))}"`:''}>🐙 #${ghNum(t.link)}${s!=='done'?`<span class="cid ${CIC[t.link]?.ci||'none'}" data-gh="${e(t.link)}"></span>`:''}</span>`:''}</b>${s!=='done'&&quiet(t)>=2?`<span class="stale" title="ไม่มีใครอัปเดตการ์ดนี้มา ${quiet(t)} วัน">💤 เงียบ ${quiet(t)} วัน</span>`:''}${t.note?`<div class="note">${e(short(t.note,160))}</div>`:''}<div class="foot"><span>✍️ ${e(t.agent)}</span><small>${e(t.updated_th)}</small></div></button>`).join('')||(hid?`<div class="empty fold" data-hd="1">🙈 ซ่อนไว้ ${it.length} ใบ<br><small>กดเพื่อดู · ลากการ์ดมาวางที่นี่ได้</small></div>`:'<div class="empty">ยังไม่มีโน้ต</div>')}</section>`}).join('');
+  document.querySelectorAll('.card').forEach(c=>{c.onclick=()=>openCard(c.dataset.k);
+    c.ondragstart=ev=>{dragging=c.dataset.k;ev.dataTransfer.setData('text/plain',c.dataset.k);ev.dataTransfer.effectAllowed='move';setTimeout(()=>c.classList.add('drag'),0)};
+    c.ondragend=()=>{dragging='';c.classList.remove('drag');document.querySelectorAll('section.over').forEach(x=>x.classList.remove('over'))}});
+  document.querySelectorAll('#board section').forEach(sec=>{
+    sec.ondragover=ev=>{if(!dragging)return;ev.preventDefault();sec.classList.add('over')};
+    sec.ondragleave=ev=>{if(!sec.contains(ev.relatedTarget))sec.classList.remove('over')};
+    sec.ondrop=async ev=>{ev.preventDefault();sec.classList.remove('over');const k=ev.dataTransfer.getData('text/plain')||dragging;dragging='';move(k,sec.dataset.s)}});
+  ciDots();
+}
+const quiet=t=>{const d=Date.parse(String(t.updated_at||'').replace(' ','T')+'Z');return isNaN(d)?0:Math.floor((Date.now()-d)/864e5)};
+const CIC={},CIP=new Set(),CIT={pass:'CI ผ่านหมด',fail:'CI มีตัวไม่ผ่าน',pending:'CI กำลังรัน',none:'ยังไม่มี CI ผูกกับงานนี้'};
+const ciTip=u=>CIC[u]?CIT[CIC[u].ci]:'กำลังเช็ก CI…';
+function ciDots(){
+  const urls=[...new Set(D.tasks.filter(t=>t.status!=='done'&&ghNum(t.link)).map(t=>t.link))];
+  urls.forEach(async u=>{
+    if(CIP.has(u)||(CIC[u]&&Date.now()-CIC[u].at<300000))return;
+    CIP.add(u);
+    try{const d=await (await fetch('/api/gh?url='+encodeURIComponent(u))).json();if(d.ok)CIC[u]={ci:d.ci,at:Date.now()}}catch(err){}
+    CIP.delete(u);
+    document.querySelectorAll('.cid').forEach(x=>{if(x.dataset.gh===u&&CIC[u]){x.className='cid '+CIC[u].ci;x.parentNode.title=CIT[CIC[u].ci]}});
+  });
+}
+const GH=/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/(issues|pull)\/(\d+)/;
+const ghNum=u=>{const m=GH.exec(u||'');return m?m[2]:''};
+let dragging='';
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)}
+async function move(k,st){
+  const t=T[k];if(!t||t.status===st)return;
+  const from=D.labels[t.status],to=D.labels[st];
+  t.status=st;render();
+  try{const r=await fetch('/api/move',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:k,status:st,message:''})});
+    const j=await r.json();if(!j.ok)throw new Error(j.error||'ย้ายไม่สำเร็จ');
+    toast(`ย้าย "${short(t.title,30)}" ${from} → ${to} แล้ว`);
+  }catch(err){toast('❌ '+err.message)}
+  load();
+}
+const CI={pass:'✅',fail:'❌',pending:'⏳',skip:'⚪'};
+function ciList(ch){
+  if(!ch||!ch.length)return '<div class="sum">ยังไม่มี check</div>';
+  const c={pass:0,fail:0,pending:0,skip:0};ch.forEach(x=>c[x.state]++);
+  const order={fail:0,pending:1,pass:2,skip:3};
+  return `<div class="sum">✅ ผ่าน ${c.pass} · ❌ ไม่ผ่าน ${c.fail} · ⏳ กำลังรัน ${c.pending} · ⚪ ข้าม ${c.skip}</div><ul>${ch.slice().sort((a,b)=>order[a.state]-order[b.state]).filter(x=>x.state!=='skip').slice(0,12).map(x=>`<li>${CI[x.state]} ${x.url?`<a href="${e(x.url)}" target="_blank" rel="noopener">${e(x.name)}</a>`:e(x.name)}</li>`).join('')}</ul>`;
+}
+const stCol=s=>({OPEN:'#1a7f37',CLOSED:'#8250df',MERGED:'#8250df'}[s]||'#666');
+async function loadGh(url){
+  const box=$('ghx');if(!box)return;
+  box.innerHTML='<h3>🐙 GitHub</h3>กำลังดึงข้อมูลล่าสุด…';
+  try{const d=await (await fetch('/api/gh?url='+encodeURIComponent(url))).json();
+    if(!$('ghx'))return;
+    if(!d.ok){box.innerHTML='<h3>🐙 GitHub</h3>ดึงข้อมูลไม่ได้: '+e(d.error);return}
+    const i=d.item,isPr=d.kind==='pull';
+    let h=`<h3>🐙 ${e(d.repo)} ${isPr?'PR':'issue'} #${i.number}</h3><div><span class="st" style="background:${stCol(i.state)}">${e(i.state)}${i.isDraft?' · draft':''}</span> <a href="${e(i.url)}" target="_blank" rel="noopener">${e(i.title)}</a></div>
+    <div class="sum">เปิดโดย ${e(i.author)} · ผู้รับผิดชอบ ${e(i.assignees.join(', ')||'ยังไม่มี')} · อัปเดต ${e((i.updatedAt||'').slice(0,10))}</div>${i.labels.map(l=>`<span class="lb">${e(l)}</span>`).join('')}
+    ${i.body?`<div class="body">${e(i.body)}</div>`:''}`;
+    if(i.comments.length)h+=`<b>💬 คอมเมนต์ล่าสุด</b>`+i.comments.map(c=>`<div class="cm"><b>${e(c.by)}</b> <small>${e(c.at.slice(0,10))}</small>\n${e(c.body)}</div>`).join('');
+    h+=`<h3 style="margin-top:10px">🧪 CI</h3>`;
+    if(isPr)h+=ciList(i.checks);
+    else if(d.prs.length)h+=d.prs.map(p=>`<div class="pr">PR <a href="${e(p.url)}" target="_blank" rel="noopener">#${p.number}</a> ${e(p.title)} <span class="st" style="background:${stCol(p.state)}">${e(p.state)}</span></div>${ciList(p.checks)}`).join('');
+    else h+=`<div class="sum">issue นี้ยังไม่มี PR ผูกไว้ ด้านล่างคือ CI ล่าสุดของ repo (ไม่เกี่ยวกับ issue นี้โดยตรง)</div><ul>${d.runs.map(r=>`<li>${r.status!=='completed'?'⏳':r.conclusion==='success'?'✅':r.conclusion==='skipped'?'⚪':'❌'} <a href="${e(r.url)}" target="_blank" rel="noopener">${e(r.workflowName)}</a> · ${e(r.headBranch)} · ${e((r.createdAt||'').slice(0,16).replace('T',' '))}</li>`).join('')||'<li>ไม่มีข้อมูล</li>'}</ul>`;
+    box.innerHTML=h+`<div class="sum" style="opacity:.6">ดึงเมื่อ ${e(d.fetched)}</div>`;
+  }catch(err){box.innerHTML='<h3>🐙 GitHub</h3>ดึงข้อมูลไม่ได้'}
+}
+function detail(t,L){
+  const link=t.link?(/^https?:/.test(t.link)?`<a href="${e(t.link)}" target="_blank" rel="noopener">${e(t.link)}</a>`:e(t.link)):'';
+  const row=(a,b)=>b?`<dt>${a}</dt><dd>${b}</dd>`:'';
+  const ev=(t.events||[]).slice().reverse().map(x=>`<li><b>${e(x.at)}</b> ${e(x.by)} ${x.to?e((L[x.from]||x.from||'')+' → '+(L[x.to]||x.to)):''}${x.msg?'<br>'+e(x.msg):''}</li>`).join('')||'<li>ยังไม่มีประวัติ</li>';
+  return `<dl>${row('ใครทำ',e(t.agent))}${row('โปรเจกต์',e(t.project))}${row('รายละเอียด',e(t.detail))}${row('ล่าสุด',e(t.note))}${row('ลิงก์',link)}${row('อัปเดต',e(t.updated_th))}</dl><div class="logh">ประวัติ (ล่าสุดก่อน)</div><ol class="log">${ev}</ol>`;
+}
+function askText(t,L){
+  return `[JR Board] ขออัปเดตงานนี้หน่อย: ${t.title}
+รหัสงาน: ${t.task_key} · ผู้รับผิดชอบ: ${t.agent} · สถานะบนกระดาน: ${L[t.status]}${t.link?`\nลิงก์: ${t.link}`:''}${t.note?`\nล่าสุดบนกระดาน: ${t.note}`:''}
+
+ช่วยตอบสั้นๆ: ตอนนี้ถึงไหนแล้ว / ติดอะไรอยู่ / เหลืออะไร / คาดว่าเสร็จเมื่อไร / มีอะไรรอผมตัดสินใจไหม
+แล้วอัปเดตการ์ดบนกระดานด้วย:
+python3 ~/OpenBot/Shared/board/board.py note ${t.task_key} "สรุปความคืบหน้า" --by "ชื่อคุณ"
+(ถ้าสถานะเปลี่ยน ใช้ board.py move ${t.task_key} <todo|in_progress|review|waiting_owner|blocked|done> -m "..." --by "ชื่อคุณ")
+ถ้ารอผมอยู่ บอกให้ชัดว่าผมต้องทำอะไร แล้วใส่ --need "สิ่งที่ผมต้องทำ 1 ประโยค" ด้วย`;
+}
+async function copyAsk(){
+  const txt=$('askt').textContent;
+  try{await navigator.clipboard.writeText(txt)}
+  catch(err){const a=document.createElement('textarea');a.value=txt;document.body.append(a);a.select();document.execCommand('copy');a.remove()}
+  $('askm').textContent='✅ คัดลอกแล้ว';
+}
+function needBox(t){
+  return t.need?`<div class="need"><i>👉 คุณต้อง:</i>${e(short(t.need,140))}</div>`:`<div class="need miss"><i>❓ ยังไม่ได้บอก</i>ว่าคุณต้องทำอะไร กดเพื่อดูประวัติ หรือถาม AI</div>`;
+}
+function chatBtn(t){
+  if(t.chat_session)return '<button id="chat" title="เปิดใน Otty: ถ้าแชทนี้เปิดอยู่จะกระโดดไปแท็บนั้น ถ้าไม่มีจะเปิดแท็บใหม่ต่อแชทเดิม">🖥️ เปิดแชท Claude Code</button>';
+  if(D.agents.some(a=>a.name===t.agent))return `<button id="chat" title="OpenBot ยังไม่มีลิงก์เปิดแชทตรง จะเปิดแอปให้ แล้วกดแชทของ ${e(t.agent)} เอง">🤖 เปิด OpenBot</button>`;
+  return '';
+}
+async function openChat(t,force){
+  $('askm').textContent='กำลังเปิด…';
+  try{const j=await (await fetch('/api/open-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:t.task_key,force:!!force})})).json();
+    if(j.busy){$('askm').textContent='';if(confirm(`แชทนี้เพิ่งมีความเคลื่อนไหวเมื่อ ${j.mins} นาทีก่อน อาจยังเปิดอยู่ในหน้าต่างเดิม\nถ้าเปิดซ้ำจะมี 2 หน้าต่างคุยแชทเดียวกัน\n\nเปิดใหม่อยู่ดีไหม?`))openChat(t,true);return}
+    if(!j.ok)throw new Error(j.error);
+    $('askm').textContent=j.mode==='focus'?'✅ กระโดดไปแท็บใน Otty ที่แชทนี้เปิดอยู่แล้ว':j.mode==='claude'?'✅ เปิดแท็บใหม่ใน Otty แล้ว':`✅ เปิด OpenBot แล้ว ไปที่แชทของ ${t.agent} ได้เลย (คัดลอกคำถามไปวางได้)`;
+  }catch(err){$('askm').textContent='❌ '+err.message}
+}
+function openCard(k){
+  const t=T[k],L=D.labels;if(!t)return;
+  const opts=Object.keys(L).map(s=>`<option value="${s}"${s===t.status?' selected':''}>${e(L[s])}</option>`).join('');
+  $('md').innerHTML=`<button class="x" id="x">✕</button><h2>${e(t.title)}</h2><div style="color:${INK[t.status]};font-weight:700">${e(L[t.status])}</div>${t.status==='waiting_owner'?`<div class="needx"><i>👉 คุณต้องทำ</i>${t.need?e(t.need):'ยังไม่มีใครบอกไว้ ลองดูประวัติด้านล่าง หรือกดคัดลอกคำถามไปถาม AI'}</div>`:''}${detail(t,L)}${ghNum(t.link)?'<div class="ghx" id="ghx"></div>':''}
+  <div class="ask"><button id="ask" title="คัดลอกคำถามไปวางในแชทของ AI ที่ทำงานนี้">💬 คัดลอกคำถามไปถาม AI</button>${chatBtn(t)}<span class="msg" id="askm"></span><details><summary>ดูข้อความ</summary><pre id="askt">${e(askText(t,L))}</pre></details></div>
+  <div class="ed"><b>✏️ เปลี่ยนสถานะ / คนทำ / เขียนโน้ต</b><select id="st">${opts}</select><div id="nw"${t.status==='waiting_owner'?'':' hidden'}><label>👉 คุณต้องทำ (ขึ้นบนการ์ดตอนอยู่ "รอคุณ")</label><input id="nd" value="${e(t.need||'')}" placeholder="เช่น เลือกว่าจะลดทุกรุ่นไหม"></div><label>ใครทำ</label><input id="ag" list="agl" value="${e(t.agent)}" placeholder="เลือกหรือพิมพ์ชื่อ"><datalist id="agl">${[...new Set([...D.agents.map(a=>a.name),...D.tasks.map(x=>x.agent),'Claude Code','ยังไม่มอบหมาย'])].map(n=>`<option value="${e(n)}">`).join('')}</datalist><textarea id="nm" placeholder="โน้ตสั้นๆ (ไม่ใส่ก็ได้) เช่น อนุญาตแล้ว ลุยต่อได้"></textarea><div class="act"><button id="sv">บันทึก</button><span class="msg" id="sm"></span></div></div>`;
+  $('ov').classList.add('show');
+  $('x').onclick=closeCard;
+  $('ask').onclick=copyAsk;
+  $('st').onchange=()=>{$('nw').hidden=$('st').value!=='waiting_owner'};
+  if($('chat'))$('chat').onclick=()=>openChat(t);
+  if(ghNum(t.link))loadGh(t.link);
+  $('sv').onclick=async()=>{
+    const st=$('st').value,nm=$('nm').value.trim(),ag=$('ag').value.trim(),nd=$('nd').value.trim();
+    if(st===t.status&&!nm&&(!ag||ag===t.agent)&&nd===(t.need||'')){$('sm').textContent='ยังไม่ได้เปลี่ยนอะไรเลย';return}
+    $('sv').disabled=true;$('sm').textContent='กำลังบันทึก…';
+    try{const r=await fetch('/api/move',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:k,status:st,message:nm,agent:ag,need:nd})});
+      const j=await r.json();if(!j.ok)throw new Error(j.error||'บันทึกไม่สำเร็จ');
+      $('sm').textContent='✅ บันทึกแล้ว';await load();setTimeout(()=>{closeCard()},500);
+    }catch(err){$('sm').textContent='❌ '+err.message;$('sv').disabled=false}
+  };
+}
+function closeCard(){$('ov').classList.remove('show')}
+document.body.insertAdjacentHTML('beforeend','<div id="ov"><div id="md"></div></div>');
+$('ov').onclick=ev=>{if(ev.target.id==='ov')closeCard()};
+addEventListener('keydown',ev=>{if(ev.key==='Escape')closeCard()});
+$('q').oninput=()=>{q=$('q').value.trim();sessionStorage.setItem('pq',q);render()};
+function togDone(){hideDone=!hideDone;localStorage.setItem('hd',hideDone?'1':'0');render()}
+$('hd').onclick=togDone;
+document.addEventListener('click',ev=>{if(ev.target.closest('[data-hd]'))togDone()});
+$('clr').onclick=()=>{who='';q='';$('q').value='';localStorage.removeItem('pw');sessionStorage.removeItem('pq');render()};
+setInterval(()=>{if(!dragging&&!$('ov').classList.contains('show')&&document.activeElement!==$('q'))load()},20000);
+load();
+</script></body></html>
